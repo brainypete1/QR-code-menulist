@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bar &amp; Kitchen Menu</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .menu-wrapper { font-family: 'DM Sans', sans-serif; }
+    .heading-font { font-family: 'Playfair Display', serif; }
+    .menu-section { opacity: 0; transform: translateY(20px); animation: fadeUp 0.6s ease forwards; }
+    .menu-section:nth-child(2) { animation-delay: 0.15s; }
+    .menu-section:nth-child(3) { animation-delay: 0.3s; }
+    .menu-section:nth-child(4) { animation-delay: 0.45s; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .menu-item { transition: background 0.2s ease; }
+    .menu-item:hover { background: rgba(255,255,255,0.04); }
+    .category-tab { transition: all 0.25s ease; }
+    .category-tab.active { border-bottom: 2px solid; }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="menu-wrapper h-full w-full overflow-auto" style="background-color: #ffffff; color: #1a1714;"><!-- Header -->
+   <header class="text-center pt-10 pb-6 px-4" style="animation: fadeUp 0.5s ease forwards;">
+    <div class="inline-block mb-4 px-6 py-1 rounded-full text-xs tracking-widest uppercase" style="background-color: #f0f0f0; color: #c8956c;">
+     Menu
+    </div>
+    <h1 id="venue-name" class="heading-font text-4xl md:text-5xl font-bold mb-2" style="color: #1a1714;">The Copper Still</h1>
+    <p id="tagline" class="text-sm tracking-wide" style="color: #c8956c;">Craft drinks · Wood-fired plates · Good company</p>
+   </header><!-- Category Tabs -->
+   <nav class="sticky top-0 z-10 flex justify-center gap-6 px-4 py-3" style="background-color: #ffffff; border-bottom: 1px solid rgba(0,0,0,0.06);"><button class="category-tab active text-sm font-medium pb-1 tracking-wide" style="color: #c8956c; border-color: #c8956c;" onclick="showCategory('kitchen')"> <i data-lucide="flame" style="width:14px;height:14px;display:inline;vertical-align:-2px;margin-right:4px;"></i>Kitchen </button> <button class="category-tab text-sm font-medium pb-1 tracking-wide" style="color: #7a6e63; border-color: transparent;" onclick="showCategory('bar')"> <i data-lucide="wine" style="width:14px;height:14px;display:inline;vertical-align:-2px;margin-right:4px;"></i>Bar </button>
+   </nav><!-- Kitchen Menu -->
+   <div id="kitchen-menu" class="max-w-lg mx-auto px-5 py-6">
+    <h2 id="kitchen-title" class="heading-font text-2xl font-bold mb-6" style="color: #1a1714;">Kitchen</h2><!-- Starters -->
+    <div class="menu-section mb-8">
+     <h3 class="text-xs font-semibold tracking-widest uppercase mb-4" style="color: #c8956c;">Starters</h3>
+     <div class="space-y-1">
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Puff Puff with Chilli Sauce</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Golden fried dough balls, spicy red sauce</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦2,500</span>
+      </div>
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Suya Skewers</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Spiced grilled beef, groundnut seasoning, onions</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦3,500</span>
+      </div>
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Plantain Chips with Garlic Dip</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Crispy fried plantains, creamy garlic sauce</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦2,800</span>
+      </div>
+     </div>
+    </div>
+    <div class="divider my-2"></div><!-- Mains -->
+    <div class="menu-section mb-8 mt-6">
+     <h3 class="text-xs font-semibold tracking-widest uppercase mb-4" style="color: #c8956c;">Mains</h3>
+     <div class="space-y-1">
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Jollof Rice with Grilled Chicken</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Aromatic spiced rice, succulent chicken, vegetables</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦4,500</span>
+      </div>
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Pepper Soup with Fresh Fish</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Spiced broth, fresh whole fish, herbs &amp; spices</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦5,200</span>
+      </div>
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Egusi Soup with Fufu</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Rich melon seed soup, cassava fufu, beef &amp; stockfish</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦4,800</span>
+      </div>
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Shawama with Coleslaw</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Spiced grilled meat wrap, fresh slaw, hot sauce</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦3,800</span>
+      </div>
+     </div>
+    </div>
+    <div class="divider my-2"></div><!-- Sides -->
+    <div class="menu-section mb-8 mt-6">
+     <h3 class="text-xs font-semibold tracking-widest uppercase mb-4" style="color: #c8956c;">Sides</h3>
+     <div class="space-y-1">
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Fried Plantains</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦1,500</span>
+      </div>
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Moi Moi</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦1,200</span>
+      </div>
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Coleslaw Salad</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦1,800</span>
+      </div>
+     </div>
+    </div>
+   </div><!-- Bar Menu -->
+   <div id="bar-menu" class="max-w-lg mx-auto px-5 py-6 hidden">
+    <h2 id="bar-title" class="heading-font text-2xl font-bold mb-6" style="color: #1a1714;">Bar</h2><!-- Signature Cocktails -->
+    <div class="menu-section mb-8">
+     <h3 class="text-xs font-semibold tracking-widest uppercase mb-4" style="color: #c8956c;">Signature Cocktails</h3>
+     <div class="space-y-1">
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Naija Sunset</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Rum, mango juice, ginger, lime, fresh mint</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦3,500</span>
+      </div>
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Lagos Lager Mojito</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Local lager, lime, mint, sugar, soda splash</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦2,800</span>
+      </div>
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Spiced Palm Wine Punch</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Palm wine, spiced rum, pineapple, coconut cream</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦4,000</span>
+      </div>
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Bitter Soda Highball</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Whiskey, bitter, lime, soda, aromatic bitters</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦3,200</span>
+      </div>
+     </div>
+    </div>
+    <div class="divider my-2"></div><!-- Wine -->
+    <div class="menu-section mb-8 mt-6">
+     <h3 class="text-xs font-semibold tracking-widest uppercase mb-4" style="color: #c8956c;">Wine</h3>
+     <div class="space-y-1">
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Sauvignon Blanc</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Marlborough, NZ</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦2,500 / ₦10,000</span>
+      </div>
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Pinot Noir</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Willamette Valley, Oregon</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦2,800 / ₦11,500</span>
+      </div>
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Rosé</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Provence, France</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦2,600 / ₦10,500</span>
+      </div>
+     </div>
+    </div>
+    <div class="divider my-2"></div><!-- Beer -->
+    <div class="menu-section mb-8 mt-6">
+     <h3 class="text-xs font-semibold tracking-widest uppercase mb-4" style="color: #c8956c;">Beer &amp; Drinks</h3>
+     <div class="space-y-1">
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Heineken Draft</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Crisp, clean, 5%</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦1,500</span>
+      </div>
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Nigerian Bitter</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Bold, herbal, local favourite</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦1,200</span>
+      </div>
+      <div class="menu-item flex justify-between items-start py-3 px-3 rounded-lg">
+       <div class="pr-4">
+        <p class="font-medium" style="color: #1a1714;">Fresh Zobo Drink</p>
+        <p class="text-xs mt-1" style="color: #7a6e63;">Chilled hibiscus, ginger, refreshing</p>
+       </div><span class="font-semibold whitespace-nowrap" style="color: #c8956c;">₦1,000</span>
+      </div>
+     </div>
+    </div>
+   </div><!-- QR Code Section -->
+   <div class="text-center py-8 px-4">
+    <div class="divider mb-8"></div>
+    <p class="text-xs font-semibold tracking-widest uppercase mb-4" style="color: #c8956c;">Scan to Share</p>
+    <div class="flex justify-center">
+     <div id="qr-code" style="background: white; padding: 12px; border-radius: 8px; display: inline-block;"></div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="text-center py-8 px-4">
+    <div class="divider mb-6"></div>
+    <p id="footer-text" class="text-xs" style="color: #7a6e63;">Please inform your server of any dietary requirements or allergies.</p>
+    <div class="flex justify-center gap-1 mt-3" style="color: #c8956c;"><i data-lucide="star" style="width:10px;height:10px;"></i> <i data-lucide="star" style="width:10px;height:10px;"></i> <i data-lucide="star" style="width:10px;height:10px;"></i>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Generate QR Code
+    const currentUrl = window.location.href;
+    new QRCode(document.getElementById('qr-code'), {
+      text: currentUrl,
+      width: 150,
+      height: 150,
+      colorDark: '#1a1714',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    // Tab switching
+    function showCategory(cat) {
+      const km = document.getElementById('kitchen-menu');
+      const bm = document.getElementById('bar-menu');
+      const tabs = document.querySelectorAll('.category-tab');
+
+      km.classList.toggle('hidden', cat !== 'kitchen');
+      bm.classList.toggle('hidden', cat !== 'bar');
+
+      tabs.forEach((t, i) => {
+        const isActive = (i === 0 && cat === 'kitchen') || (i === 1 && cat === 'bar');
+        t.classList.toggle('active', isActive);
+        t.style.color = isActive ? '#c8956c' : '#7a6e63';
+        t.style.borderColor = isActive ? '#c8956c' : 'transparent';
+      });
+
+      // Re-trigger animations
+      const sections = document.querySelectorAll((cat === 'kitchen' ? '#kitchen-menu' : '#bar-menu') + ' .menu-section');
+      sections.forEach((s, i) => {
+        s.style.animation = 'none';
+        s.offsetHeight;
+        s.style.animation = `fadeUp 0.6s ease ${i * 0.15}s forwards`;
+      });
+    }
+
+    // Element SDK
+    const defaultConfig = {
+      venue_name: 'The Copper Still',
+      tagline: 'Craft drinks · Wood-fired plates · Good company',
+      kitchen_title: 'Kitchen',
+      bar_title: 'Bar',
+      footer_text: 'Please inform your server of any dietary requirements or allergies.',
+      background_color: '#ffffff',
+      surface_color: '#f0f0f0',
+      text_color: '#1a1714',
+      accent_color: '#c8956c',
+      muted_color: '#7a6e63',
+      font_family: 'Playfair Display',
+      font_size: 16
+    };
+
+    function applyConfig(config) {
+      const c = { ...defaultConfig, ...config };
+      document.getElementById('venue-name').textContent = c.venue_name;
+      document.getElementById('tagline').textContent = c.tagline;
+      document.getElementById('kitchen-title').textContent = c.kitchen_title;
+      document.getElementById('bar-title').textContent = c.bar_title;
+      document.getElementById('footer-text').textContent = c.footer_text;
+
+      // Colors
+      const app = document.getElementById('app');
+      app.style.backgroundColor = c.background_color;
+      app.style.color = c.text_color;
+
+      // Badge
+      const badge = document.querySelector('header .inline-block');
+      if (badge) { badge.style.backgroundColor = c.surface_color; badge.style.color = c.accent_color; }
+
+      // Tagline & accent
+      document.getElementById('tagline').style.color = c.accent_color;
+      document.getElementById('venue-name').style.color = c.text_color;
+      document.getElementById('kitchen-title').style.color = c.text_color;
+      document.getElementById('bar-title').style.color = c.text_color;
+
+      // Nav bg
+      document.querySelector('nav').style.backgroundColor = c.background_color;
+
+      // Category headers
+      document.querySelectorAll('h3').forEach(h => h.style.color = c.accent_color);
+
+      // Item names
+      document.querySelectorAll('.menu-item p.font-medium').forEach(p => p.style.color = c.text_color);
+
+      // Descriptions
+      document.querySelectorAll('.menu-item .text-xs').forEach(p => p.style.color = c.muted_color);
+
+      // Prices
+      document.querySelectorAll('.menu-item .font-semibold').forEach(s => s.style.color = c.accent_color);
+
+      // Footer
+      document.getElementById('footer-text').style.color = c.muted_color;
+      document.querySelectorAll('footer i').forEach(i => i.style.color = c.accent_color);
+
+      // Active tab color update
+      document.querySelectorAll('.category-tab.active').forEach(t => {
+        t.style.color = c.accent_color;
+        t.style.borderColor = c.accent_color;
+      });
+      document.querySelectorAll('.category-tab:not(.active)').forEach(t => {
+        t.style.color = c.muted_color;
+      });
+
+      // Font
+      const headingFont = `${c.font_family}, Playfair Display, serif`;
+      document.querySelectorAll('.heading-font').forEach(el => el.style.fontFamily = headingFont);
+
+      // Font size
+      const base = c.font_size;
+      document.getElementById('venue-name').style.fontSize = `${base * 2.5}px`;
+      document.getElementById('tagline').style.fontSize = `${base * 0.85}px`;
+      document.querySelectorAll('.menu-item p.font-medium').forEach(p => p.style.fontSize = `${base}px`);
+      document.querySelectorAll('.menu-item .text-xs').forEach(p => p.style.fontSize = `${base * 0.75}px`);
+      document.querySelectorAll('.menu-item .font-semibold').forEach(s => s.style.fontSize = `${base}px`);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => applyConfig(config),
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+            { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+            { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+            { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+            { get: () => config.muted_color || defaultConfig.muted_color, set: (v) => { config.muted_color = v; window.elementSdk.setConfig({ muted_color: v }); } }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['venue_name', config.venue_name || defaultConfig.venue_name],
+          ['tagline', config.tagline || defaultConfig.tagline],
+          ['kitchen_title', config.kitchen_title || defaultConfig.kitchen_title],
+          ['bar_title', config.bar_title || defaultConfig.bar_title],
+          ['footer_text', config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e7b32d8e3190050',t:'MTc3NTQxOTg1MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
